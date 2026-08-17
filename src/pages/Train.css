@@ -1,0 +1,541 @@
+.train {
+  padding-block: var(--s6) var(--s8);
+}
+
+.train__head {
+  padding-bottom: var(--s5);
+}
+
+.train__title {
+  margin-top: var(--s2);
+  font-size: var(--fs-h1);
+}
+
+.train__kanji {
+  display: inline-block;
+  font-size: 0.5em;
+  color: var(--text-faint);
+  vertical-align: 0.5em;
+  /* Le nom japonais passe à la ligne entier, jamais coupé entre deux kanji. */
+  white-space: nowrap;
+}
+
+.train__about {
+  max-width: 52ch;
+  margin-top: var(--s3);
+  color: var(--text-soft);
+}
+
+.train__lesson-link {
+  display: inline-block;
+  margin-top: var(--s4);
+  padding-bottom: 1px;
+  font-size: var(--fs-small);
+  color: var(--accent);
+  border-bottom: 1px solid var(--line);
+}
+
+.train__lesson-link:hover {
+  border-color: var(--gold);
+}
+
+.train__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 14rem) minmax(0, 1fr);
+  gap: var(--s7);
+  padding-top: var(--s6);
+}
+
+/* ================= choix de la competence ================= */
+
+.picker {
+  position: sticky;
+  top: 6rem;
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s5);
+}
+
+.picker__family-name {
+  padding-bottom: var(--s2);
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.picker__list {
+  list-style: none;
+  margin-top: var(--s2);
+}
+
+.picker__item {
+  display: grid;
+  grid-template-columns: 1fr 2.5rem;
+  align-items: center;
+  gap: var(--s3);
+  width: 100%;
+  padding: 0.4rem 0;
+  text-align: left;
+  font-size: var(--fs-small);
+  color: var(--text-soft);
+  transition: color var(--dur-ui) var(--ease-out);
+}
+
+.picker__item:hover {
+  color: var(--text);
+}
+
+.picker__item.is-current {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.picker__item-gauge {
+  height: 2px;
+  background: var(--line);
+}
+
+.picker__item-fill {
+  display: block;
+  height: 100%;
+  width: calc(var(--level) * 100%);
+  background: var(--gold);
+  transition: width 400ms var(--ease-out);
+}
+
+/* ================= la boite d'exercice ================= */
+
+.drillbox {
+  min-width: 0;
+}
+
+/* Menu de competence : reserve aux petits ecrans (voir la requete media). */
+.skillpick {
+  display: none;
+  flex-direction: column;
+  gap: var(--s2);
+  margin-bottom: var(--s5);
+}
+
+.skillpick__label {
+  font-family: var(--font-mono);
+  font-size: var(--fs-eyebrow);
+  letter-spacing: var(--track-eyebrow);
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+.skillpick__select {
+  width: 100%;
+  padding: 0.6rem var(--s3);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  color: var(--text);
+}
+
+.skillpick__select:focus-visible {
+  border-color: var(--gold);
+}
+
+.drillbox__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s4);
+  padding-bottom: var(--s4);
+}
+
+.levels {
+  display: flex;
+  gap: 1px;
+  padding: 2px;
+  background: var(--line-soft);
+  border-radius: var(--r-md);
+}
+
+.levels__item {
+  padding: 0.35rem 0.8rem;
+  border-radius: 3px;
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  transition: background var(--dur-ui) var(--ease-out), color var(--dur-ui) var(--ease-out);
+}
+
+.levels__item:hover {
+  color: var(--text);
+}
+
+.levels__item.is-current {
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 1px 3px rgba(10, 21, 34, 0.16);
+}
+
+.sessionbar {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+}
+
+/* Une file de losanges : la seance se lit d'un coup d'oeil. */
+.sessionbar__marks {
+  display: flex;
+  gap: 3px;
+}
+
+.sessionbar__mark {
+  width: 7px;
+  height: 7px;
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+}
+
+.sessionbar__mark.is-ok {
+  background: var(--gold);
+}
+
+.sessionbar__mark.is-ko {
+  background: var(--error);
+}
+
+.sessionbar__score {
+  font-size: var(--fs-small);
+  color: var(--text-soft);
+}
+
+.sessionbar__streak {
+  color: var(--gold);
+}
+
+/* ---------- l'enonce ---------- */
+
+.quiz {
+  padding: var(--s6);
+  background: var(--surface);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--r-lg);
+  box-shadow: var(--lift);
+  transition: border-color var(--dur-ui) var(--ease-out);
+}
+
+.quiz--correct {
+  border-color: color-mix(in srgb, var(--gold) 55%, transparent);
+}
+
+.quiz--wrong {
+  border-color: color-mix(in srgb, var(--error) 45%, transparent);
+}
+
+.question__prompt {
+  font-family: var(--font-mono);
+  font-size: var(--fs-eyebrow);
+  letter-spacing: var(--track-eyebrow);
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+.question__expression {
+  margin-top: var(--s3);
+  font-size: clamp(2rem, 6vw, 3.4rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+.question__target {
+  margin-top: var(--s3);
+  margin-bottom: var(--s5);
+  font-size: clamp(1.8rem, 5vw, 2.8rem);
+  line-height: 1.1;
+  color: var(--gold);
+}
+
+.question > .soroban {
+  margin-top: var(--s4);
+}
+
+/* La colonne de mitori-zan : alignee a droite, comme sur un cahier. */
+.column {
+  list-style: none;
+  display: inline-flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  margin-top: var(--s4);
+  padding: var(--s4) var(--s5);
+  background: var(--paper);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--r-md);
+}
+
+.column__row {
+  display: grid;
+  grid-template-columns: 1.2rem auto;
+  gap: var(--s3);
+  font-size: clamp(1.15rem, 3vw, 1.6rem);
+  line-height: 1.35;
+  color: var(--text);
+}
+
+.column__sign {
+  color: var(--accent);
+  text-align: center;
+}
+
+.column__value {
+  text-align: right;
+  min-width: 4ch;
+}
+
+/* ---------- anzan ---------- */
+
+.flash {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 9rem;
+  margin-top: var(--s4);
+  padding: var(--s5);
+  background: var(--paper);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--r-md);
+}
+
+.flash__value {
+  font-size: clamp(2.5rem, 9vw, 4.5rem);
+  line-height: 1;
+  color: var(--text);
+  animation: flash-in 180ms var(--ease-out);
+}
+
+@keyframes flash-in {
+  from {
+    opacity: 0;
+    scale: 0.9;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+.flash__wait {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  color: var(--text-faint);
+}
+
+.flash__recap {
+  font-size: 1.1rem;
+  color: var(--text-soft);
+  text-align: center;
+}
+
+/* ---------- la reponse ---------- */
+
+.quiz__answer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+  margin-top: var(--s6);
+  padding-top: var(--s5);
+  border-top: 1px solid var(--line-soft);
+}
+
+.quiz__label {
+  font-family: var(--font-mono);
+  font-size: var(--fs-eyebrow);
+  letter-spacing: var(--track-eyebrow);
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+.quiz__input {
+  width: 100%;
+  max-width: 14ch;
+  padding: 0.2rem 0;
+  background: none;
+  border: 0;
+  border-bottom: 2px solid var(--line);
+  border-radius: 0;
+  font-size: clamp(1.8rem, 5vw, 2.6rem);
+  line-height: 1.2;
+  color: var(--text);
+  transition: border-color var(--dur-ui) var(--ease-out);
+}
+
+.quiz__input:focus {
+  outline: none;
+  border-bottom-color: var(--gold);
+}
+
+.quiz__input::placeholder {
+  color: var(--line);
+}
+
+.quiz__hint {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s3) var(--s4);
+  margin-top: var(--s5);
+  padding-top: var(--s4);
+  border-top: 1px solid var(--line-soft);
+  font-size: var(--fs-small);
+  color: var(--text-soft);
+}
+
+.quiz__clear {
+  padding-bottom: 1px;
+  font-size: var(--fs-small);
+  color: var(--text-faint);
+  border-bottom: 1px solid var(--line);
+  transition: color var(--dur-ui) var(--ease-out), border-color var(--dur-ui) var(--ease-out);
+}
+
+.quiz__clear:hover:not(:disabled) {
+  color: var(--text);
+  border-color: var(--gold);
+}
+
+.quiz__clear:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.quiz__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s3);
+  margin-top: var(--s5);
+}
+
+/* ---------- le verdict ---------- */
+
+.verdict {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--s3);
+  margin-top: var(--s5);
+  padding: var(--s4);
+  border-left: 2px solid var(--gold);
+  border-radius: var(--r-sm);
+  background: var(--gold-soft);
+}
+
+.verdict--wrong {
+  border-left-color: var(--error);
+  background: var(--error-soft);
+}
+
+.verdict__label {
+  font-family: var(--font-display);
+  font-size: var(--fs-h3);
+  color: color-mix(in srgb, var(--gold) 78%, var(--text));
+}
+
+.verdict--wrong .verdict__label {
+  color: var(--error);
+}
+
+.verdict__text {
+  font-size: var(--fs-small);
+  color: var(--text-soft);
+}
+
+/* ---------- la solution ---------- */
+
+.solution {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s4);
+  margin-top: var(--s4);
+}
+
+.partials {
+  padding: var(--s5);
+  background: var(--surface);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--r-lg);
+}
+
+.partials__list {
+  list-style: none;
+  margin-top: var(--s3);
+}
+
+.partials__row {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s4);
+  padding-block: 0.35rem;
+  border-bottom: 1px solid var(--line-soft);
+  font-size: var(--fs-small);
+  color: var(--text-soft);
+}
+
+.partials__row--total {
+  border-bottom: 0;
+  border-top: 1px solid var(--line);
+  margin-top: var(--s2);
+  padding-top: var(--s3);
+  color: var(--text);
+  font-size: var(--fs-body);
+}
+
+.partials__value {
+  color: var(--text);
+}
+
+/* ---------- pied de la boite ---------- */
+
+.drillbox__foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s5);
+  margin-top: var(--s5);
+  padding-top: var(--s4);
+  border-top: 1px solid var(--line-soft);
+  font-size: var(--fs-small);
+  color: var(--text-faint);
+}
+
+.drillbox__foot strong {
+  color: var(--text);
+  font-weight: 500;
+}
+
+/* ================= adaptations ================= */
+
+@media (max-width: 900px) {
+  .train__grid {
+    grid-template-columns: 1fr;
+    gap: 0;
+    padding-top: var(--s5);
+  }
+
+  .picker {
+    display: none;
+  }
+
+  .skillpick {
+    display: flex;
+  }
+}
+
+@media (max-width: 560px) {
+  .quiz {
+    padding: var(--s4);
+  }
+
+  .drillbox__bar {
+    gap: var(--s3);
+  }
+}

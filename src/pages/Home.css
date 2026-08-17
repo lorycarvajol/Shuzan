@@ -1,0 +1,410 @@
+/* ================= l'ouverture ================= */
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  /* Le panneau reste en laque sombre : c'est la vitrine de l'instrument. */
+  background: radial-gradient(120% 90% at 72% 15%, #16344c 0%, #0b1c2b 46%, #060f18 100%);
+  color: #e8f0f5;
+}
+
+/* Un rappel des tiges, presque invisible : une trame verticale de fils. */
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(90deg, rgba(150, 194, 215, 0.075) 0 1px, transparent 1px 46px);
+  mask-image: linear-gradient(180deg, transparent, black 22%, black 72%, transparent);
+  pointer-events: none;
+}
+
+.hero__inner {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  align-items: center;
+  gap: var(--s7) var(--s8);
+  padding-block: clamp(var(--s7), 8vw, var(--s10));
+}
+
+.hero__eyebrow {
+  color: var(--yamabuki);
+}
+
+.hero__title {
+  margin-top: var(--s4);
+  font-size: var(--fs-display);
+  font-weight: 400;
+  line-height: var(--lh-tight);
+  letter-spacing: -0.025em;
+  color: #f4f8fa;
+}
+
+.hero__lead {
+  max-width: 40ch;
+  margin-top: var(--s5);
+  font-size: 1.02rem;
+  color: #a9c4d4;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s3);
+  margin-top: var(--s6);
+}
+
+.hero__btn-ghost {
+  border-color: rgba(150, 194, 215, 0.32);
+  color: #dce9f0;
+}
+
+.hero__btn-ghost:hover {
+  border-color: var(--yamabuki);
+  color: #fff;
+}
+
+/* ---------- l'instrument en vitrine ---------- */
+
+.hero__soroban {
+  filter: drop-shadow(0 30px 50px rgba(0, 0, 0, 0.5));
+}
+
+.hero__readout {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--s4);
+  margin-top: var(--s5);
+  padding-top: var(--s3);
+  border-top: 1px solid rgba(217, 154, 31, 0.3);
+}
+
+.hero__readout-main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s1);
+}
+
+.hero__readout-label {
+  color: rgba(150, 194, 215, 0.7);
+}
+
+.hero__readout-value {
+  font-size: clamp(1.7rem, 4.4vw, 2.6rem);
+  line-height: 1;
+  letter-spacing: -0.01em;
+  color: #f6f9fb;
+  font-variant-numeric: tabular-nums;
+}
+
+.hero__reset {
+  padding-bottom: 0.2rem;
+  font-size: var(--fs-small);
+  color: #93b4c8;
+  border-bottom: 1px solid rgba(150, 194, 215, 0.28);
+  transition: color var(--dur-ui) var(--ease-out), border-color var(--dur-ui) var(--ease-out);
+}
+
+.hero__reset:hover {
+  color: #fff;
+  border-color: var(--yamabuki);
+}
+
+.hero__hint {
+  max-width: 46ch;
+  margin-top: var(--s4);
+  font-size: var(--fs-small);
+  color: #8fb0c4;
+}
+
+/* ================= les quatre gestes ================= */
+
+.techniques {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 1px;
+  list-style: none;
+  background: var(--line-soft);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+}
+
+.technique {
+  background: var(--surface);
+}
+
+.technique__link {
+  display: grid;
+  grid-template-areas:
+    'rank kanji'
+    'name name'
+    'formula formula'
+    'text text';
+  grid-template-columns: auto 1fr;
+  gap: var(--s2) var(--s3);
+  height: 100%;
+  padding: var(--s5) var(--s4);
+  transition: background var(--dur-ui) var(--ease-out);
+}
+
+.technique__link:hover {
+  background: var(--accent-soft);
+}
+
+/* La numerotation dit quelque chose de vrai : c'est l'ordre d'apprentissage. */
+.technique__rank {
+  grid-area: rank;
+  font-size: var(--fs-micro);
+  color: var(--gold);
+  letter-spacing: 0.1em;
+}
+
+.technique__kanji {
+  grid-area: kanji;
+  justify-self: end;
+  font-size: var(--fs-small);
+  color: var(--text-faint);
+}
+
+.technique__name {
+  grid-area: name;
+  font-family: var(--font-display);
+  font-size: var(--fs-h3);
+}
+
+.technique__formula {
+  grid-area: formula;
+  padding-bottom: var(--s3);
+  border-bottom: 1px solid var(--line-soft);
+  font-size: var(--fs-small);
+  color: var(--accent);
+}
+
+.technique__text {
+  grid-area: text;
+  font-size: var(--fs-small);
+  color: var(--text-soft);
+}
+
+/* ================= le parcours ================= */
+
+.modules {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: var(--s5);
+  list-style: none;
+}
+
+.module {
+  display: flex;
+  flex-direction: column;
+  padding-top: var(--s4);
+  border-top: 1px solid var(--line);
+}
+
+.module__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s3);
+}
+
+.module__kanji {
+  font-size: var(--fs-small);
+  color: var(--gold);
+}
+
+.module__count {
+  font-size: var(--fs-micro);
+  color: var(--text-faint);
+}
+
+.module__name {
+  margin-top: var(--s2);
+  font-size: var(--fs-h3);
+}
+
+.module__about {
+  margin-top: var(--s2);
+  font-size: var(--fs-small);
+  color: var(--text-soft);
+}
+
+.module__lessons {
+  margin-top: var(--s4);
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.module__lesson {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding-block: 0.3rem;
+  font-size: var(--fs-small);
+  color: var(--text-soft);
+  transition: color var(--dur-ui) var(--ease-out);
+}
+
+.module__lesson:hover {
+  color: var(--text);
+}
+
+.module__lesson-mark {
+  width: 0.42em;
+  height: 0.42em;
+  color: var(--line);
+  transition: color var(--dur-ui) var(--ease-out);
+}
+
+.module__lesson:hover .module__lesson-mark {
+  color: var(--accent);
+}
+
+.module__lesson.is-done .module__lesson-mark {
+  color: var(--gold);
+}
+
+/* ================= l'entrainement ================= */
+
+.drill {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: var(--s7);
+  padding: var(--s6);
+}
+
+.drill__text .section__title {
+  margin-bottom: var(--s4);
+}
+
+.drill__stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s6);
+  margin-top: var(--s6);
+  padding-top: var(--s5);
+  border-top: 1px solid var(--line-soft);
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+}
+
+.stat__value {
+  font-size: 1.6rem;
+  line-height: 1.1;
+  color: var(--text);
+}
+
+.stat__label {
+  margin-top: var(--s2);
+  font-size: var(--fs-small);
+  color: var(--text);
+}
+
+.stat__hint {
+  font-size: var(--fs-micro);
+  color: var(--text-faint);
+}
+
+.drill__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s3);
+  margin-top: var(--s5);
+}
+
+.drill__skills {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  align-self: start;
+  background: var(--line-soft);
+  border-radius: var(--r-md);
+  overflow: hidden;
+}
+
+.drill__skill {
+  display: grid;
+  grid-template-columns: 1fr 4.5rem 2.6rem;
+  align-items: center;
+  gap: var(--s3);
+  padding: 0.55rem var(--s4);
+  background: var(--surface);
+  font-size: var(--fs-small);
+  transition: background var(--dur-ui) var(--ease-out);
+}
+
+.drill__skill:hover {
+  background: var(--accent-soft);
+}
+
+.drill__skill-name {
+  color: var(--text-soft);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.drill__skill:hover .drill__skill-name {
+  color: var(--text);
+}
+
+.drill__gauge {
+  height: 3px;
+  background: var(--line);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.drill__gauge-fill {
+  display: block;
+  height: 100%;
+  width: calc(var(--level) * 100%);
+  background: var(--gold);
+  transition: width 400ms var(--ease-out);
+}
+
+.drill__skill-value {
+  text-align: right;
+  font-size: var(--fs-micro);
+  color: var(--text-faint);
+}
+
+/* ================= adaptations ================= */
+
+@media (max-width: 960px) {
+  .hero__inner {
+    grid-template-columns: 1fr;
+    gap: var(--s6);
+  }
+
+  .drill {
+    grid-template-columns: 1fr;
+    gap: var(--s6);
+    padding: var(--s5);
+  }
+}
+
+@media (max-width: 560px) {
+  .drill__stats {
+    gap: var(--s5);
+  }
+
+  /* La jauge et le pourcentage disent la meme chose : on garde le chiffre,
+     et le nom de la competence retrouve la place de s'ecrire en entier. */
+  .drill__gauge {
+    display: none;
+  }
+
+  .drill__skill {
+    grid-template-columns: 1fr 2.6rem;
+  }
+}

@@ -1,0 +1,284 @@
+.legal {
+  padding-block: var(--s6) 0;
+  /* Un document légal se lit en une seule colonne étroite. */
+  max-width: 58rem;
+}
+
+.legal__crumbs {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+.legal__crumbs a:hover {
+  color: var(--text);
+}
+
+.legal__crumb-mark {
+  width: 0.35em;
+  height: 0.35em;
+  color: var(--gold);
+}
+
+.legal__head {
+  padding-block: var(--s5) var(--s5);
+}
+
+.legal__title {
+  margin-top: var(--s3);
+  font-size: var(--fs-h1);
+}
+
+.legal__lead {
+  max-width: 52ch;
+  margin-top: var(--s4);
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  line-height: 1.55;
+  color: var(--text-soft);
+}
+
+.legal__updated {
+  margin-top: var(--s4);
+  font-size: var(--fs-micro);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+/* ---------- avertissement de document incomplet ---------- */
+
+.legal__pending {
+  margin-bottom: var(--s5);
+  padding: var(--s4) var(--s5);
+  border-left: 2px solid var(--error);
+  border-radius: var(--r-sm);
+  background: var(--error-soft);
+}
+
+.legal__pending-label {
+  color: var(--error);
+}
+
+.legal__pending-text {
+  max-width: 60ch;
+  margin-top: var(--s2);
+  font-size: var(--fs-small);
+  color: var(--text-soft);
+}
+
+/* ---------- sections numérotées ---------- */
+
+.legal__sections {
+  list-style: none;
+  padding-block: var(--s6) var(--s7);
+  counter-reset: none;
+}
+
+.lsection {
+  padding-block: var(--s5);
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.lsection:last-child {
+  border-bottom: 0;
+}
+
+/* La numérotation encode une vraie information : on cite un article par son
+   numéro. Elle n'est pas décorative. */
+.lsection__heading {
+  display: flex;
+  align-items: baseline;
+  gap: var(--s3);
+  font-size: var(--fs-h3);
+}
+
+.lsection__number {
+  flex: none;
+  width: 1.6rem;
+  font-size: var(--fs-small);
+  color: var(--gold);
+}
+
+.lsection__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s4);
+  margin-top: var(--s4);
+  padding-left: calc(1.6rem + var(--s3));
+}
+
+.lsection__prose {
+  max-width: var(--measure);
+  color: var(--text-soft);
+}
+
+.lsection__prose strong,
+.lsection__list-item strong,
+.lcallout__text strong {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.lsection__list {
+  max-width: var(--measure);
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+}
+
+.lsection__list-item {
+  display: flex;
+  gap: var(--s3);
+  color: var(--text-soft);
+}
+
+.lsection__list-mark {
+  margin-top: 0.62em;
+  flex: none;
+  color: var(--accent);
+}
+
+/* ---------- listes d'identité ---------- */
+
+.lfields {
+  max-width: var(--measure);
+  margin: 0;
+  border-top: 1px solid var(--line-soft);
+}
+
+.lfields__row {
+  display: grid;
+  grid-template-columns: minmax(0, 14rem) minmax(0, 1fr);
+  gap: var(--s3) var(--s4);
+  padding-block: var(--s3);
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.lfields__label {
+  font-size: var(--fs-small);
+  color: var(--text);
+}
+
+.lfields__value {
+  margin: 0;
+  font-size: var(--fs-small);
+  color: var(--text-soft);
+}
+
+/* Troisième état, entre la donnée fournie et l'emplacement vide : une valeur
+   provisoire assumée publiquement. Elle ne prend donc pas le vermillon des
+   erreurs, mais reste visiblement distincte d'une donnée définitive. */
+.lfields__value.is-pending {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--s3);
+  color: var(--text-faint);
+  font-style: italic;
+}
+
+.lfields__tag {
+  padding: 0.1rem 0.4rem;
+  border: 1px dashed var(--line);
+  border-radius: var(--r-sm);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-style: normal;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+/* ---------- encarts ---------- */
+
+.lcallout {
+  max-width: var(--measure);
+  padding: var(--s4) var(--s5);
+  border-left: 2px solid var(--accent);
+  border-radius: var(--r-sm);
+  background: var(--accent-soft);
+}
+
+.lcallout__label {
+  color: var(--accent);
+}
+
+.lcallout--warning {
+  border-left-color: var(--gold);
+  background: var(--gold-soft);
+}
+
+.lcallout--warning .lcallout__label {
+  color: color-mix(in srgb, var(--gold) 74%, var(--text));
+}
+
+.lcallout__text {
+  margin-top: var(--s2);
+  font-size: var(--fs-small);
+  color: var(--text-soft);
+}
+
+/* ---------- les autres documents ---------- */
+
+.legal__others {
+  padding-block: var(--s5) var(--s7);
+  border-top: 1px solid var(--line);
+}
+
+.legal__others-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: var(--s3);
+  margin-top: var(--s4);
+  list-style: none;
+}
+
+.legal__other {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s1);
+  height: 100%;
+  padding: var(--s4);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--r-md);
+  transition: border-color var(--dur-ui) var(--ease-out);
+}
+
+.legal__other:hover {
+  border-color: var(--gold);
+}
+
+.legal__other-title {
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+}
+
+.legal__other-lead {
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+@media (max-width: 640px) {
+  .lsection__body {
+    padding-left: 0;
+  }
+
+  .lfields__row {
+    grid-template-columns: 1fr;
+    gap: var(--s1);
+  }
+
+  .lcallout {
+    padding: var(--s4);
+  }
+}

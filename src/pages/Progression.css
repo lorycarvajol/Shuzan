@@ -1,0 +1,263 @@
+.prog {
+  padding-block: var(--s6) var(--s8);
+}
+
+.prog__head {
+  padding-bottom: var(--s6);
+}
+
+.prog__title {
+  margin-top: var(--s2);
+  font-size: var(--fs-h1);
+}
+
+.prog__lead {
+  margin-top: var(--s4);
+}
+
+/* ---------- les totaux ---------- */
+
+.prog__totals {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: 1px;
+  margin-top: var(--s6);
+  background: var(--line-soft);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+}
+
+.total {
+  display: flex;
+  flex-direction: column;
+  padding: var(--s5);
+  background: var(--surface);
+}
+
+.total__value {
+  font-size: clamp(1.7rem, 4vw, 2.3rem);
+  line-height: 1;
+  color: var(--text);
+}
+
+.total__label {
+  margin-top: var(--s3);
+  font-size: var(--fs-small);
+  color: var(--text);
+}
+
+.total__hint {
+  font-size: var(--fs-micro);
+  color: var(--text-faint);
+}
+
+/* ---------- la frise de vingt-huit jours ---------- */
+
+.strip28 {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  list-style: none;
+}
+
+.strip28__day {
+  display: grid;
+  place-items: center;
+  width: 1.6rem;
+  height: 1.6rem;
+}
+
+.strip28__mark {
+  width: calc(var(--scale) * 1.6rem);
+  height: calc(var(--scale) * 1.6rem);
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+  transition: scale var(--dur-ui) var(--ease-out);
+}
+
+.strip28__day.is-empty .strip28__mark {
+  background: var(--line);
+}
+
+.strip28__day.is-good .strip28__mark {
+  background: var(--gold);
+}
+
+.strip28__day.is-rough .strip28__mark {
+  background: var(--error);
+}
+
+.strip28__day:hover .strip28__mark {
+  scale: 1.15;
+}
+
+/* ---------- les competences ---------- */
+
+.prog__families {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(22rem, 1fr));
+  gap: var(--s6);
+}
+
+.pfamily__name {
+  padding-bottom: var(--s2);
+  border-bottom: 1px solid var(--line);
+}
+
+.pfamily__list {
+  list-style: none;
+  margin-top: var(--s2);
+}
+
+.srow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 4.5rem 5.5rem;
+  align-items: center;
+  gap: var(--s3);
+  padding: 0.55rem 0;
+  border-bottom: 1px solid var(--line-soft);
+  font-size: var(--fs-small);
+}
+
+.srow:hover .srow__name {
+  color: var(--text);
+}
+
+.srow__name {
+  color: var(--text-soft);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.srow__bar {
+  height: 3px;
+  background: var(--line);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.srow__fill {
+  display: block;
+  height: 100%;
+  width: calc(var(--level) * 100%);
+  background: var(--gold);
+  transition: width 400ms var(--ease-out);
+}
+
+.srow__fill.is-mid {
+  background: var(--accent);
+}
+
+.srow__fill.is-low {
+  background: var(--text-faint);
+}
+
+.srow__band {
+  grid-column: 3;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+.srow__band.is-high {
+  color: var(--gold);
+}
+
+.srow__band.is-mid {
+  color: var(--accent);
+}
+
+.srow__stats {
+  grid-column: 1 / -1;
+  font-size: var(--fs-micro);
+  color: var(--text-faint);
+}
+
+/* ---------- le parcours ---------- */
+
+.prog__modules {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: var(--s5);
+  list-style: none;
+}
+
+.pmodule {
+  padding-top: var(--s3);
+  border-top: 1px solid var(--line);
+}
+
+.pmodule__top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s3);
+}
+
+.pmodule__name {
+  font-size: var(--fs-h3);
+}
+
+.pmodule__count {
+  font-size: var(--fs-micro);
+  color: var(--text-faint);
+}
+
+.pmodule__marks {
+  display: flex;
+  gap: 0.4rem;
+  margin-top: var(--s3);
+  list-style: none;
+}
+
+.pmodule__mark {
+  display: block;
+  width: 11px;
+  height: 11px;
+  background: var(--line);
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+  transition: background var(--dur-ui) var(--ease-out), scale var(--dur-ui) var(--ease-out);
+}
+
+.pmodule__mark:hover {
+  scale: 1.25;
+  background: var(--accent);
+}
+
+.pmodule__mark.is-done {
+  background: var(--gold);
+}
+
+/* ---------- remise a zero ---------- */
+
+.prog__reset {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--s5);
+  border-top: 1px solid var(--line);
+}
+
+.prog__reset-text {
+  max-width: 46ch;
+}
+
+.prog__reset-actions {
+  display: flex;
+  gap: var(--s3);
+}
+
+.prog__reset-confirm {
+  border-color: var(--error);
+  background: var(--error);
+  color: var(--kozo);
+}
+
+.prog__reset-confirm:hover:not(:disabled) {
+  border-color: var(--error);
+  background: color-mix(in srgb, var(--error) 88%, black);
+}

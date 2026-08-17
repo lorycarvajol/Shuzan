@@ -1,0 +1,186 @@
+.courses__head {
+  padding-block: var(--s8) var(--s6);
+}
+
+.courses__title {
+  margin-top: var(--s2);
+  font-size: var(--fs-h1);
+}
+
+.courses__lead {
+  margin-top: var(--s4);
+}
+
+.courses__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s4);
+  margin-top: var(--s5);
+}
+
+.courses__modules {
+  list-style: none;
+  padding-block: var(--s6) 0;
+}
+
+.cmodule {
+  display: grid;
+  grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
+  gap: var(--s6) var(--s7);
+  padding-block: var(--s6);
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.cmodule:last-child {
+  border-bottom: 0;
+}
+
+.cmodule__aside {
+  position: sticky;
+  top: 6rem;
+  align-self: start;
+}
+
+.cmodule__number {
+  font-size: var(--fs-micro);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.cmodule__name {
+  margin-top: var(--s2);
+  font-size: var(--fs-h3);
+}
+
+.cmodule__kanji {
+  margin-top: var(--s1);
+  font-size: var(--fs-small);
+  color: var(--text-faint);
+}
+
+.cmodule__about {
+  margin-top: var(--s3);
+  font-size: var(--fs-small);
+  color: var(--text-soft);
+}
+
+.cmodule__count {
+  margin-top: var(--s4);
+  font-size: var(--fs-micro);
+  color: var(--text-faint);
+}
+
+.cmodule__lessons {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+/* ---------- une ligne de lecon ---------- */
+
+.lrow {
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr) auto;
+  align-items: start;
+  gap: var(--s4);
+  padding: var(--s4);
+  border: 1px solid transparent;
+  border-radius: var(--r-md);
+  background: var(--surface);
+  transition: border-color var(--dur-ui) var(--ease-out), translate var(--dur-ui) var(--ease-out);
+}
+
+.lrow:hover {
+  border-color: var(--line);
+  translate: 3px 0;
+}
+
+.lrow__index {
+  font-size: var(--fs-small);
+  color: var(--text-faint);
+  padding-top: 0.15rem;
+}
+
+.lrow:hover .lrow__index {
+  color: var(--gold);
+}
+
+.lrow__body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.lrow__title {
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  color: var(--text);
+}
+
+.lrow__subtitle {
+  font-size: var(--fs-small);
+  color: var(--text-soft);
+}
+
+.lrow__practice {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: var(--s2);
+}
+
+.lrow__practice-item {
+  padding: 0.1rem 0.4rem;
+  border: 1px solid var(--line-soft);
+  border-radius: var(--r-sm);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+.lrow__meta {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  padding-top: 0.15rem;
+}
+
+.lrow__minutes {
+  font-size: var(--fs-micro);
+  color: var(--text-faint);
+}
+
+/* Le losange se remplit quand la lecon est lue. */
+.lrow__state {
+  width: 8px;
+  height: 8px;
+  background: var(--line);
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+  transition: background var(--dur-ui) var(--ease-out);
+}
+
+.lrow.is-done .lrow__state {
+  background: var(--gold);
+}
+
+@media (max-width: 860px) {
+  .cmodule {
+    grid-template-columns: 1fr;
+    gap: var(--s4);
+  }
+
+  .cmodule__aside {
+    position: static;
+  }
+
+  .lrow {
+    grid-template-columns: 2rem minmax(0, 1fr) auto;
+    gap: var(--s3);
+    padding: var(--s3);
+  }
+}

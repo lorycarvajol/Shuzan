@@ -1,0 +1,251 @@
+/*
+ * L'instrument. Il reste en laque sombre dans les deux themes : un soroban ne
+ * change pas de bois parce qu'on allume la lumiere.
+ *
+ * Toute la geometrie derive d'une seule unite, --u : la hauteur d'une perle.
+ * Pont superieur = 2u (une perle et sa course), pont inferieur = 5u
+ * (quatre perles et leur course).
+ */
+
+/*
+ * La largeur est plafonnee par le nombre de tiges : un boulier a quatre tiges
+ * ne s'etire pas sur toute la page, sinon les perles flottent loin les unes
+ * des autres et l'objet ne ressemble plus a rien.
+ */
+.soroban {
+  --u-max: 32px;
+  container-type: inline-size;
+  width: 100%;
+  max-width: calc(var(--rods) * 1.82 * var(--u-max) + var(--u-max));
+  margin-inline: auto;
+}
+
+.soroban--sm {
+  --u-max: 19px;
+  max-width: calc(var(--rods) * 1.9 * var(--u-max) + var(--u-max));
+}
+
+.soroban--lg {
+  --u-max: 42px;
+  max-width: calc(var(--rods) * 1.78 * var(--u-max) + var(--u-max));
+}
+
+.soroban__frame {
+  /* 1.82 : la perle occupe environ quatre cinquiemes du pas des tiges, comme
+     sur l'instrument — assez d'air pour que chaque colonne se lise seule. */
+  --u: clamp(10px, calc(100cqw / (var(--rods) * 1.82)), 32px);
+  --bead-w: calc(var(--u) * 1.53);
+  --beam-h: max(5px, calc(var(--u) * 0.34));
+
+  position: relative;
+  padding: calc(var(--u) * 0.62) calc(var(--u) * 0.5);
+  background: linear-gradient(180deg, var(--frame-inner) 0%, var(--frame) 55%, var(--frame-edge) 100%);
+  /* Un liseré clair détache le cadre même posé sur un fond sombre. */
+  border: 1px solid rgba(150, 194, 215, 0.22);
+  border-radius: var(--r-lg);
+  box-shadow:
+    inset 0 1px 0 rgba(190, 222, 238, 0.22),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.55),
+    inset 0 0 0 1px rgba(0, 0, 0, 0.45),
+    0 22px 48px -30px rgba(4, 12, 19, 0.95);
+}
+
+.soroban--sm .soroban__frame {
+  --u: clamp(8px, calc(100cqw / (var(--rods) * 1.9)), 19px);
+}
+
+.soroban--lg .soroban__frame {
+  --u: clamp(12px, calc(100cqw / (var(--rods) * 1.78)), 42px);
+}
+
+.soroban__rods {
+  display: grid;
+  grid-template-columns: repeat(var(--rods), 1fr);
+}
+
+/* ---------- une tige ---------- */
+
+.soroban__rod {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--beam-h);
+  padding-block: calc(var(--u) * 0.1);
+  border-radius: var(--r-sm);
+  transition: background var(--dur-ui) var(--ease-out);
+}
+
+.soroban__rod:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 0;
+}
+
+.soroban__rod.is-highlighted {
+  background: rgba(217, 154, 31, 0.13);
+  box-shadow: inset 0 0 0 1px rgba(217, 154, 31, 0.4);
+}
+
+.soroban__wire {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: max(1px, calc(var(--u) * 0.09));
+  translate: -50% 0;
+  background: linear-gradient(180deg, rgba(45, 88, 120, 0.5), var(--rod) 20%, var(--rod) 80%, rgba(45, 88, 120, 0.5));
+  border-radius: 999px;
+}
+
+.soroban__deck {
+  position: relative;
+}
+
+.soroban__deck--upper {
+  height: calc(var(--u) * 2);
+}
+
+.soroban__deck--lower {
+  height: calc(var(--u) * 5);
+}
+
+/* ---------- une perle ---------- */
+
+.soroban__slot {
+  position: absolute;
+  top: calc(var(--pos) * var(--u));
+  left: 50%;
+  width: var(--bead-w);
+  height: var(--u);
+  translate: -50% 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  transition: top var(--dur-bead) var(--ease-bead);
+}
+
+.soroban--live .soroban__slot {
+  cursor: pointer;
+}
+
+.soroban__slot::after {
+  /* La lueur d'or des perles au contact : un rappel, pas la valeur. */
+  content: '';
+  position: absolute;
+  inset: -22%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(217, 154, 31, 0.45), transparent 72%);
+  opacity: 0;
+  transition: opacity var(--dur-bead) var(--ease-out);
+  pointer-events: none;
+}
+
+.soroban__slot.is-active::after {
+  opacity: 1;
+}
+
+.soroban__bead {
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(50% 0%, 86% 27%, 100% 50%, 86% 73%, 50% 100%, 14% 73%, 0% 50%, 14% 27%);
+  background: linear-gradient(178deg, var(--bead-top) 0%, var(--bead-face) 48%, var(--bead-deep) 100%);
+}
+
+.soroban__bead::before {
+  /* L'arete equatoriale, la ou les deux cones se rejoignent. */
+  content: '';
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  top: 47%;
+  height: max(1px, calc(var(--u) * 0.07));
+  background: var(--bead-edge);
+  opacity: 0.6;
+}
+
+.soroban__bead::after {
+  /* Ombrage lateral : la perle est ronde, pas plate. */
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.34) 0%,
+    rgba(0, 0, 0, 0) 34%,
+    rgba(255, 255, 255, 0.16) 48%,
+    rgba(0, 0, 0, 0) 66%,
+    rgba(0, 0, 0, 0.28) 100%
+  );
+}
+
+.soroban--live .soroban__slot:hover .soroban__bead {
+  background: linear-gradient(
+    178deg,
+    color-mix(in srgb, var(--bead-top) 80%, white) 0%,
+    color-mix(in srgb, var(--bead-face) 82%, white) 48%,
+    var(--bead-deep) 100%
+  );
+}
+
+.soroban--live .soroban__slot:active .soroban__bead {
+  scale: 0.94;
+}
+
+/* ---------- la barre de calcul ---------- */
+
+.soroban__beam {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(var(--u) * 0.62 + var(--u) * 2 + var(--u) * 0.1);
+  height: var(--beam-h);
+  background: linear-gradient(180deg, var(--beam) 0%, #0c1d2b 100%);
+  border-top: 1px solid rgba(217, 154, 31, 0.42);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.6);
+  pointer-events: none;
+}
+
+/* Les points d'unite (定位点) : une tige sur trois, comme sur l'instrument. */
+.soroban__beam-marks {
+  position: absolute;
+  inset: 0 calc(var(--u) * 0.5);
+  display: grid;
+  grid-template-columns: repeat(var(--rods), 1fr);
+  align-items: center;
+  justify-items: center;
+}
+
+.soroban__unit-point {
+  width: max(4px, calc(var(--u) * 0.2));
+  height: max(4px, calc(var(--u) * 0.2));
+  background: var(--yamabuki);
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+}
+
+/* ---------- legende ---------- */
+
+.soroban__legend {
+  display: grid;
+  grid-template-columns: repeat(var(--rods), 1fr);
+  margin-top: var(--s2);
+  padding-inline: calc(var(--u, 12px) * 0.5);
+}
+
+.soroban__legend-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+}
+
+.soroban__legend-digit {
+  font-size: var(--fs-small);
+  color: var(--text-soft);
+}
+
+.soroban__legend-place {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}

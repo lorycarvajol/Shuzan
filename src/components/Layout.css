@@ -1,0 +1,223 @@
+.masthead {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: color-mix(in srgb, var(--ground) 88%, transparent);
+  backdrop-filter: blur(14px) saturate(1.2);
+}
+
+.masthead__inner {
+  display: flex;
+  align-items: center;
+  gap: var(--s5);
+  min-height: 4.25rem;
+}
+
+/* ---------- signature ---------- */
+
+.wordmark {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-right: auto;
+}
+
+.wordmark__kanji {
+  font-size: 1.5rem;
+  line-height: 1;
+  color: var(--gold);
+  transition: rotate var(--dur-ui) var(--ease-out);
+}
+
+.wordmark:hover .wordmark__kanji {
+  rotate: -4deg;
+}
+
+.wordmark__text {
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  line-height: 1;
+  letter-spacing: 0.02em;
+}
+
+.wordmark__sub {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  margin-top: 0.3rem;
+}
+
+/* ---------- navigation ---------- */
+
+.masthead__nav {
+  display: flex;
+  gap: var(--s5);
+}
+
+.masthead__link {
+  position: relative;
+  padding-block: 0.35rem;
+  font-size: var(--fs-small);
+  color: var(--text-soft);
+  transition: color var(--dur-ui) var(--ease-out);
+}
+
+.masthead__link:hover {
+  color: var(--text);
+}
+
+.masthead__link.is-active {
+  color: var(--text);
+}
+
+/* La tige active porte un point d'unite, comme sur la barre du boulier. */
+.masthead__link.is-active::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -0.35rem;
+  width: 5px;
+  height: 5px;
+  background: var(--gold);
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+  translate: -50% 0;
+}
+
+/* ---------- apparence ---------- */
+
+.masthead__theme {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.6rem 0.35rem 0.4rem;
+  border: 1px solid var(--line-soft);
+  border-radius: 999px;
+  color: var(--text-faint);
+  transition: color var(--dur-ui) var(--ease-out), border-color var(--dur-ui) var(--ease-out);
+}
+
+.masthead__theme:hover {
+  color: var(--text);
+  border-color: var(--line);
+}
+
+/* Une perle qui glisse : au repos, au contact, au contact eclaire. */
+.masthead__theme-dial {
+  width: 0.85rem;
+  height: 0.85rem;
+  background: linear-gradient(178deg, var(--bead-top), var(--bead-face) 50%, var(--bead-deep));
+  clip-path: polygon(50% 0%, 86% 27%, 100% 50%, 86% 73%, 50% 100%, 14% 73%, 0% 50%, 14% 27%);
+  transition: rotate var(--dur-bead) var(--ease-bead), filter var(--dur-ui) var(--ease-out);
+}
+
+.masthead__theme-dial[data-theme-state='light'] {
+  rotate: 45deg;
+}
+
+.masthead__theme-dial[data-theme-state='dark'] {
+  rotate: 180deg;
+  filter: brightness(0.72) saturate(0.7);
+}
+
+.masthead__theme-label {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* ---------- pied ---------- */
+
+.footer {
+  margin-top: var(--s7);
+}
+
+.footer__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: var(--s5) var(--s7);
+  padding-block: var(--s5) var(--s7);
+}
+
+.footer__about {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--s3);
+}
+
+.footer__note {
+  max-width: 46ch;
+  font-size: var(--fs-small);
+  color: var(--text-faint);
+}
+
+.footer__link {
+  font-size: var(--fs-small);
+  color: var(--text-soft);
+  border-bottom: 1px solid var(--line);
+}
+
+.footer__link:hover {
+  color: var(--text);
+  border-color: var(--gold);
+}
+
+/* ---------- informations légales ---------- */
+
+.footer__legal-title {
+  padding-bottom: var(--s2);
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.footer__legal-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  margin-top: var(--s2);
+  list-style: none;
+}
+
+.footer__legal-link {
+  display: block;
+  padding-block: 0.2rem;
+  font-size: var(--fs-small);
+  color: var(--text-faint);
+  transition: color var(--dur-ui) var(--ease-out);
+}
+
+.footer__legal-link:hover,
+.footer__legal-link.is-active {
+  color: var(--text);
+}
+
+@media (max-width: 720px) {
+  .masthead__inner {
+    flex-wrap: wrap;
+    gap: var(--s3) var(--s4);
+    padding-block: var(--s3);
+  }
+
+  .masthead__nav {
+    order: 3;
+    width: 100%;
+    gap: var(--s4);
+  }
+
+  .wordmark__sub {
+    display: none;
+  }
+
+  .masthead__theme-label {
+    display: none;
+  }
+
+  .footer__inner {
+    grid-template-columns: 1fr;
+  }
+}

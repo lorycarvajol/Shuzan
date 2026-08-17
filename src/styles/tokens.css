@@ -1,0 +1,142 @@
+/*
+ * Jetons de Shuzan.
+ *
+ * La palette est l'echelle traditionnelle des indigos japonais, du plus pale
+ * au plus profond : kamenozoki, asagi, hanada, ai, kon, tomekon. S'y ajoutent
+ * le yamabuki (or) pour ce qui est juste, et le shu (vermillon) reserve aux
+ * seules erreurs. Les perles gardent leur laque ambree.
+ */
+
+:root {
+  /* --- indigos (藍染) --- */
+  --tomekon: #0a1522;
+  --kon: #15304c;
+  --ai: #26608e;
+  --hanada: #4c8fbc;
+  --asagi: #96c2d7;
+  --kamenozoki: #d9e7ee;
+  --usuai: #edf2f5;
+
+  /* --- encre, papier, laque --- */
+  --sumi: #0e161e;
+  --kozo: #faf7f0;
+  --yamabuki: #d99a1f;
+  --shu: #b8402c;
+
+  /* --- l'instrument : identique dans les deux themes --- */
+  --frame: #0d1c2b;
+  --frame-edge: #071019;
+  --frame-inner: #112738;
+  --rod: #2d5878;
+  --beam: #1b3a52;
+  --bead-top: #f2c98f;
+  --bead-face: #c9821f;
+  --bead-deep: #7c4413;
+  --bead-edge: #fbe5c2;
+
+  /* --- typographie --- */
+  --font-display: 'Zen Old Mincho', 'Hiragino Mincho ProN', 'Yu Mincho', Georgia, serif;
+  --font-body: 'Zen Kaku Gothic New', 'Hiragino Kaku Gothic ProN', 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'DM Mono', 'Cascadia Mono', Consolas, ui-monospace, monospace;
+
+  --fs-display: clamp(2.6rem, 7.2vw, 5.25rem);
+  --fs-h1: clamp(1.9rem, 3.6vw, 2.85rem);
+  --fs-h2: clamp(1.4rem, 2.2vw, 1.9rem);
+  --fs-h3: 1.15rem;
+  --fs-body: 1.0625rem;
+  --fs-small: 0.875rem;
+  --fs-micro: 0.75rem;
+  --fs-eyebrow: 0.72rem;
+
+  --lh-tight: 1.06;
+  --lh-snug: 1.3;
+  --lh-body: 1.68;
+  --track-eyebrow: 0.2em;
+
+  /* --- rythme --- */
+  --s1: 0.25rem;
+  --s2: 0.5rem;
+  --s3: 0.75rem;
+  --s4: 1rem;
+  --s5: 1.5rem;
+  --s6: 2rem;
+  --s7: 3rem;
+  --s8: 4rem;
+  --s9: 6rem;
+  --s10: 8rem;
+
+  --measure: 66ch;
+  --page-max: 1180px;
+  --gutter: clamp(1.15rem, 4vw, 3.5rem);
+
+  /* Le soroban est un objet de bois et de laque : presque pas d'arrondi. */
+  --r-sm: 2px;
+  --r-md: 4px;
+  --r-lg: 7px;
+
+  --ease-bead: cubic-bezier(0.2, 1.5, 0.35, 1);
+  --ease-out: cubic-bezier(0.22, 0.75, 0.25, 1);
+  --dur-bead: 260ms;
+  --dur-ui: 180ms;
+}
+
+/* --- theme clair (par defaut) --- */
+:root,
+:root[data-theme='light'] {
+  --ground: var(--usuai);
+  --ground-sunk: #e3ecf1;
+  --surface: #ffffff;
+  --paper: var(--kozo);
+  --text: var(--sumi);
+  --text-soft: #46586a;
+  --text-faint: #78899a;
+  --line: rgba(10, 21, 34, 0.15);
+  --line-soft: rgba(10, 21, 34, 0.07);
+  --accent: var(--ai);
+  --accent-soft: rgba(38, 96, 142, 0.09);
+  --gold: var(--yamabuki);
+  --gold-soft: rgba(217, 154, 31, 0.14);
+  --error: var(--shu);
+  --error-soft: rgba(184, 64, 44, 0.1);
+  --lift: 0 1px 0 var(--line-soft), 0 18px 40px -28px rgba(10, 21, 34, 0.45);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --ground: #071119;
+    --ground-sunk: #040c13;
+    --surface: #0e1f2c;
+    --paper: #112433;
+    --text: #e6eff4;
+    --text-soft: #a6bccb;
+    --text-faint: #6f8697;
+    --line: rgba(150, 194, 215, 0.2);
+    --line-soft: rgba(150, 194, 215, 0.09);
+    --accent: var(--hanada);
+    --accent-soft: rgba(76, 143, 188, 0.16);
+    --gold: #eab648;
+    --gold-soft: rgba(234, 182, 72, 0.16);
+    --error: #e0705a;
+    --error-soft: rgba(224, 112, 90, 0.16);
+    --lift: 0 1px 0 rgba(150, 194, 215, 0.06), 0 20px 44px -30px rgba(0, 0, 0, 0.8);
+  }
+}
+
+:root[data-theme='dark'] {
+  --ground: #071119;
+  --ground-sunk: #040c13;
+  --surface: #0e1f2c;
+  --paper: #112433;
+  --text: #e6eff4;
+  --text-soft: #a6bccb;
+  --text-faint: #6f8697;
+  --line: rgba(150, 194, 215, 0.2);
+  --line-soft: rgba(150, 194, 215, 0.09);
+  --accent: var(--hanada);
+  --accent-soft: rgba(76, 143, 188, 0.16);
+  --gold: #eab648;
+  --gold-soft: rgba(234, 182, 72, 0.16);
+  --error: #e0705a;
+  --error-soft: rgba(224, 112, 90, 0.16);
+  --lift: 0 1px 0 rgba(150, 194, 215, 0.06), 0 20px 44px -30px rgba(0, 0, 0, 0.8);
+}

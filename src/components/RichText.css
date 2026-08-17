@@ -1,0 +1,20 @@
+.rich__code {
+  padding: 0.05em 0.32em;
+  background: var(--accent-soft);
+  border-radius: var(--r-sm);
+  font-size: 0.94em;
+  color: var(--text);
+}
+
+/* Un emplacement vide dans une mention légale : c'est une erreur, pas un
+   détail. Il porte donc le vermillon, réservé aux erreurs. */
+.rich__todo {
+  padding: 0.05em 0.35em;
+  background: var(--error-soft);
+  border-bottom: 1px dashed var(--error);
+  border-radius: var(--r-sm);
+  color: var(--error);
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+  font-style: normal;
+}

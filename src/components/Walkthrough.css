@@ -1,0 +1,140 @@
+.walk {
+  margin: 0;
+  padding: var(--s5);
+  background: var(--surface);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--r-lg);
+  box-shadow: var(--lift);
+}
+
+.walk__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s3);
+  margin-bottom: var(--s4);
+}
+
+.walk__expression {
+  font-size: 1.15rem;
+  letter-spacing: 0.02em;
+  color: var(--text-soft);
+}
+
+.walk__term.is-active {
+  color: var(--text);
+  background: var(--gold-soft);
+  box-shadow: 0 1px 0 var(--gold);
+  padding-inline: 0.15em;
+}
+
+.walk__readout {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s3);
+  margin-top: var(--s4);
+  padding-bottom: var(--s3);
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.walk__readout-value {
+  font-size: clamp(1.5rem, 3.5vw, 2.1rem);
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+
+.walk__story {
+  min-height: 7.5rem;
+  padding-top: var(--s4);
+}
+
+.walk__story-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s3);
+}
+
+.walk__formula {
+  font-size: 1.05rem;
+  color: var(--text);
+}
+
+.walk__move {
+  margin-top: var(--s2);
+  font-size: var(--fs-small);
+  color: var(--accent);
+}
+
+.walk__explain {
+  margin-top: var(--s2);
+  font-size: var(--fs-small);
+  color: var(--text-soft);
+  max-width: 54ch;
+}
+
+/* ---------- transport ---------- */
+
+.walk__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s3) var(--s4);
+  margin-top: var(--s4);
+  padding-top: var(--s4);
+  border-top: 1px solid var(--line-soft);
+}
+
+/* Chaque geste est un losange : les gestes franchis sont dores. */
+.walk__ticks {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex: 1 1 8rem;
+}
+
+.walk__tick {
+  width: 6px;
+  height: 6px;
+  background: var(--line);
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+  transition: background var(--dur-ui) var(--ease-out), scale var(--dur-ui) var(--ease-out);
+}
+
+.walk__tick.is-step {
+  width: 9px;
+  height: 9px;
+}
+
+.walk__tick.is-done {
+  background: var(--gold);
+}
+
+.walk__buttons {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+}
+
+.walk__count {
+  font-size: var(--fs-micro);
+  color: var(--text-faint);
+}
+
+@media (max-width: 560px) {
+  .walk {
+    padding: var(--s4);
+  }
+
+  .walk__controls {
+    justify-content: space-between;
+  }
+
+  .walk__buttons {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+  }
+}
